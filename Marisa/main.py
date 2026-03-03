@@ -14,15 +14,19 @@ def main(page: ft.Page):
         overflow=ft.TextOverflow.ELLIPSIS 
     ))
              
+    txt_evento = ft.TextField(value="a", text_align=ft.TextAlign.START, width = 100, icon=ft.Icons.EMOJI_EMOTIONS)
+    def evento(e):
+        txt_evento.value =str(txt_evento.value)
     
-    page.add(ft.TextField(
-    label="Evento",
-    hint_text="Nombre del evento",
-    value="",
-    prefix_icon=ft.Icons.PERSON,
-    error="Campo obligatorio",
-    multiline=False,
-    keyboard_type=ft.KeyboardType.TEXT,
-    ))
+        
+    page.add(
+        ft.Row(
+            [
+                ft.Button(content="dea", on_click=evento),
+                txt_evento,
+            ],
+            alignment=ft.MainAxisAlignment.START   
+        )
+    )
     
 ft.run(main)
